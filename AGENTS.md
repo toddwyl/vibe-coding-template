@@ -11,7 +11,7 @@ Agent 的核心目标是：**在固定、可复现的评估口径下，持续探
 「更优解」由每个项目自行定义——可以是更高的性能基准、更低的错误率、更好的可用性指标，或单纯是更清晰可维护的实现。无论目标为何，都遵循两种互补的探索方式：
 
 1. **参数/配置搜索**：在固定空间里做数值或选项的大范围搜索。
-2. **启发式探索（HL, Heuristic Exploration）**：结构化推理循环，每轮提出假设 → 修改目标程序 → 固定评估 → 决策。详见 [`docs/design/heuristic-exploration-framework.md`](docs/design/heuristic-exploration-framework.md) 与 [`program.md`](program.md)。
+2. **启发式探索（HL, Heuristic Exploration）**：结构化推理循环，每轮提出假设 → 修改目标程序 → 固定评估 → 决策。详见 [`docs/design/heuristic-exploration-framework.md`](docs/design/heuristic-exploration-framework.md) 与 [`docs/design/program.md`](docs/design/program.md)。
 
 **部署门槛**：凡旨在改进可度量表现的改动，新方案的评分必须 **严格优于** 当前基线（或与用户明确确认可接受的权衡），方可合并入 `main`。未跑完、跑完未胜出的实验保留在独立分支，不得合并。
 
@@ -36,12 +36,14 @@ Agent 的核心目标是：**在固定、可复现的评估口径下，持续探
 │
 ├── AGENTS.md                   # 代理工作契约（本文件；CLAUDE.md 为其符号链接）
 ├── CLAUDE.md                   # → AGENTS.md（软链接，勿单独编辑）
-├── harness.sh                  # 验证门禁（提交前必跑）
-├── program.md                  # 固定评估器 + 单一可编辑程序契约（启发式探索）
+│
+├── scripts/
+│   └── harness.sh              # 验证门禁（提交前必跑）
 │
 ├── docs/
 │   ├── design/                 # 设计文档（架构、模块、启发式探索框架）
-│   │   └── heuristic-exploration-framework.md
+│   │   ├── heuristic-exploration-framework.md
+│   │   └── program.md          # 固定评估器 + 单一可编辑程序契约（启发式探索）
 │   ├── guide/                  # 使用指南
 │   │   └── common-pitfalls.md  # 常见陷阱（持续学习的承载文件）
 │   ├── spec/                   # 规范文档
@@ -75,7 +77,7 @@ Agent 的核心目标是：**在固定、可复现的评估口径下，持续探
 2. 创建主题 worktree 并切换到该工作区（`git worktree add .worktrees/<topic> -b <branch> origin/main`），禁止在 `main` 分支直接开发。详见 [`docs/spec/worktree-workflow.md`](docs/spec/worktree-workflow.md)。
 3. 先读相关文件再修改，禁止猜测结构或行为。
 4. 每一轮只聚焦一个完整目标，不混入无关改动。
-5. 改完后必须执行 `./harness.sh`，并按改动范围追加对应验证（见「验证」一节）。
+5. 改完后必须执行 `./scripts/harness.sh`，并按改动范围追加对应验证（见「验证」一节）。
 6. 总结本轮做了什么，以及尚存的验证缺口。
 7. 提交 commit 后再结束本轮。
 
@@ -91,7 +93,7 @@ Agent 的核心目标是：**在固定、可复现的评估口径下，持续探
 # npm run dev / npm run lint / npm run build
 
 # 全仓回归（每次代码修改后必跑）
-./harness.sh
+./scripts/harness.sh
 ```
 
 ## 提交策略
@@ -121,16 +123,16 @@ Agent 的核心目标是：**在固定、可复现的评估口径下，持续探
 
 ## 验证
 
-任何代码修改完成后，**必须先运行 `./harness.sh` 且完整通过**，才能提交或声称完成。`harness.sh` 会执行 `git diff --check` 及项目配置的 lint / typecheck / test / build 检查。若 `./harness.sh` 失败，必须先修复，不得只跑局部检查后跳过 harness。
+任何代码修改完成后，**必须先运行 `./scripts/harness.sh` 且完整通过**，才能提交或声称完成。`scripts/harness.sh` 会执行 `git diff --check` 及项目配置的 lint / typecheck / test / build 检查。若 `./scripts/harness.sh` 失败，必须先修复，不得只跑局部检查后跳过 harness。
 
 根据改动范围执行对应检查：
 
 | 改动范围 | 必须验证 |
 | -------- | -------- |
-| 任意代码修改 | `./harness.sh` |
-| 前端代码 | `./harness.sh` + lint + build |
+| 任意代码修改 | `./scripts/harness.sh` |
+| 前端代码 | `./scripts/harness.sh` + lint + build |
 | 重大 UI 变更 | 以上 + 浏览器实测（Playwright / MCP），附截图 |
-| 后端代码 | `./harness.sh` + 服务可正常启动 |
+| 后端代码 | `./scripts/harness.sh` + 服务可正常启动 |
 | API 变更 | 至少完成一次请求-响应往返验证 |
 
 若尚无自动化测试覆盖，必须在总结中明确说明，仍然提交。
@@ -141,7 +143,7 @@ Agent 的核心目标是：**在固定、可复现的评估口径下，持续探
 
 1. **踩坑即沉淀**：每遇到一个非显然的坑（环境、依赖、数据、隐式约定），把根因与标准解法补进 [`docs/guide/common-pitfalls.md`](docs/guide/common-pitfalls.md)。
 2. **失败留痕**：启发式探索的每轮 trial（含失败）写入账本（见 HL 框架），带可解释的失败归因，供跨轮次学习。
-3. **防遗忘回放**：把已修复的真实失败固化为回归测试 / golden case，纳入 `harness.sh`，确保旧能力不退化。
+3. **防遗忘回放**：把已修复的真实失败固化为回归测试 / golden case，纳入 `scripts/harness.sh`，确保旧能力不退化。
 4. **偏好写回契约**：当用户给出稳定的工作偏好或纠正，把结论写回本 `AGENTS.md`（只编辑 `AGENTS.md`），让契约自身随项目进化。
 5. **压缩历史**：吸收反馈后主动简化——删除无效规则/死代码，保留更小、更可解释的结构，不无限叠加补丁。
 

@@ -4,7 +4,7 @@
 用法：
   1. 复制本文件到 docs/plans/active/，重命名为 YYYY-MM-DD-<topic>.md
   2. 删除本注释块，按下方骨架填写
-  3. 任务完成并经 ./harness.sh 验证通过后，移到 docs/plans/completed/
+  3. 任务完成并经 ./scripts/harness.sh 验证通过后，移到 docs/plans/completed/
 
 「计划」与「交接」共用同一套骨架与生命周期：
   - 计划：偏重「要做什么 + 怎么验证」

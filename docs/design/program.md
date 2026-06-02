@@ -51,11 +51,11 @@ data/program.log
 
 ## 迭代规则
 
-1. 创建独立 worktree 和分支（见 [`docs/spec/worktree-workflow.md`](docs/spec/worktree-workflow.md)）。
+1. 创建独立 worktree 和分支（见 [`docs/spec/worktree-workflow.md`](../spec/worktree-workflow.md)）。
 2. 想法只改 `<src/target_program.ext>`。
 3. 运行 `<your evaluator command>`。
 4. 只有 `score` 严格高于当前基线、且满足有效候选门槛，候选才可保留进入人工审查。
-5. 任何经审查准备提交的候选，都必须先运行 `./harness.sh`。
+5. 任何经审查准备提交的候选，都必须先运行 `./scripts/harness.sh`。
 6. 失败或未完成的实验不得合入 `main`。
 
 每次实验都要在交接或报告中记录：候选 commit、score、关键指标、有效样本量，以及一句简短的想法说明。

@@ -26,7 +26,7 @@ docs/plans/
 
 ### 完成
 
-1. 确认任务已验证通过（`./harness.sh`）。
+1. 确认任务已验证通过（`./scripts/harness.sh`）。
 2. 将文档从 `active/` 移到 `completed/`。
 
 ### 会话开始

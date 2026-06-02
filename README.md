@@ -7,10 +7,10 @@
 | 能力 | 载体 |
 |------|------|
 | **Agent 工作契约** | [`AGENTS.md`](AGENTS.md)（`CLAUDE.md` 为其软链接） |
-| **验证门禁** | [`harness.sh`](harness.sh)（栈无关骨架，提交前必跑） |
+| **验证门禁** | [`scripts/harness.sh`](scripts/harness.sh)（栈无关骨架，提交前必跑） |
 | **Worktree 隔离开发 + 分支规范** | [`docs/spec/worktree-workflow.md`](docs/spec/worktree-workflow.md) + `.worktrees/` |
 | **持续学习** | [`docs/guide/common-pitfalls.md`](docs/guide/common-pitfalls.md) + `docs/plans/` 交接生命周期 |
-| **启发式探索（HL）** | [`program.md`](program.md) + [`docs/design/heuristic-exploration-framework.md`](docs/design/heuristic-exploration-framework.md) |
+| **启发式探索（HL）** | [`docs/design/program.md`](docs/design/program.md) + [`docs/design/heuristic-exploration-framework.md`](docs/design/heuristic-exploration-framework.md) |
 
 ## 目录导航
 
@@ -18,13 +18,14 @@
 .
 ├── AGENTS.md                                  # 代理工作契约（唯一可编辑的契约源）
 ├── CLAUDE.md  ->  AGENTS.md                    # 软链接，勿单独编辑
-├── harness.sh                                 # 验证门禁（按你的栈填实 TODO 段）
-├── program.md                                 # 固定评估器 + 单一可编辑程序范式
 ├── .gitignore
 ├── .worktrees/                                # worktree 检出目录（内容被 git 忽略）
+├── scripts/
+│   └── harness.sh                             # 验证门禁（按你的栈填实 TODO 段）
 └── docs/
     ├── spec/worktree-workflow.md              # worktree 工作流与分支规范
     ├── design/heuristic-exploration-framework.md
+    ├── design/program.md                      # 固定评估器 + 单一可编辑程序范式
     ├── guide/common-pitfalls.md               # 踩坑沉淀（持续学习）
     └── plans/{active,completed}/              # 计划与会话交接
 ```
@@ -49,12 +50,12 @@ git init && git add -A && git commit -m "chore: bootstrap from vibe-coding-templ
 ls -l CLAUDE.md   # 应显示 CLAUDE.md -> AGENTS.md；缺失则 ln -sf AGENTS.md CLAUDE.md
 
 # 3) 按你的技术栈填实门禁与契约
-#    - harness.sh：替换 lint / typecheck / test / build 的 TODO 段
+#    - scripts/harness.sh：替换 lint / typecheck / test / build 的 TODO 段
 #    - AGENTS.md：填「技术栈」「常用命令」「验证」三节
-#    - program.md：仅当采用启发式探索时，填实固定评估器与评分公式
+#    - docs/design/program.md：仅当采用启发式探索时，填实固定评估器与评分公式
 
 # 4) 跑一次门禁，确认链路通
-./harness.sh
+./scripts/harness.sh
 ```
 
 之后所有开发都走 worktree 工作流（见 `docs/spec/worktree-workflow.md`），不在 `main` 直接开发。

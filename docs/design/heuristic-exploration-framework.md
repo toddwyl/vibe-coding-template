@@ -18,7 +18,7 @@
    统一的 `trials.jsonl` / `summary.csv` 让 agent 能跨轮次学习，而不是每次从零开始。
 
 4. **回放与 golden case 是防遗忘机制**
-   旧能力要固化成回归测试、固定 seed replay、golden trace、版本 diff，纳入 `harness.sh`，防止改新功能时悄悄退化。
+   旧能力要固化成回归测试、固定 seed replay、golden trace、版本 diff，纳入 `scripts/harness.sh`，防止改新功能时悄悄退化。
 
 5. **吸收反馈之后必须压缩历史**
    不无限叠 if-else；每轮局部修补后都要简化、删除无效规则、保留更小的可解释结构。
@@ -32,7 +32,7 @@
 Probe → Diagnose → Propose → Patch → Evaluate → Replay → Decide → Compress
 ```
 
-1. **Probe（探测）**：运行固定评估器（见 [`program.md`](../../program.md)），获取基线指标与归因数据。
+1. **Probe（探测）**：运行固定评估器（见 [`program.md`](./program.md)），获取基线指标与归因数据。
 2. **Diagnose（诊断）**：分析失败窗口、归因、分布，识别失败模式（可解释）。
 3. **Propose（假设）**：提出**单一**假设（一次只动一个变量，便于归因）。
 4. **Patch（修改）**：仅修改 `program.md` 指定的唯一目标程序文件。
@@ -43,7 +43,7 @@ Probe → Diagnose → Propose → Patch → Evaluate → Replay → Decide → 
 
 ## 关键约束
 
-- 改动**只允许编辑**目标程序文件（见 [`program.md`](../../program.md)）。
+- 改动**只允许编辑**目标程序文件（见 [`program.md`](./program.md)）。
 - 评估器、评分公式、数据源、固定配置**禁止修改**。
 - **禁止使用未来信息**：任何决策只能使用决策时点已经可得的信息（时序问题尤其注意）。
 - **禁止窄坑过拟合**：在连续变量上挖 1~2 点宽的离散死区是过拟合的典型标志。合理的过滤必须 (a) 有明确含义的连续区间，或 (b) 规则级别的开关，不得出现精确到个位数的碎片化过滤。

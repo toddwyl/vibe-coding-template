@@ -1,18 +1,19 @@
 #!/usr/bin/env bash
 #
-# harness.sh —— 验证门禁（栈无关骨架）
+# scripts/harness.sh —— 验证门禁（栈无关骨架）
 #
 # 任何代码改动完成后、提交或声称完成之前，都必须运行本脚本且完整通过。
 # 这是新项目唯一需要按技术栈填实的文件：把下面 TODO 段落替换成你项目的
 # lint / typecheck / test / build 命令即可。`git diff --check` 一段保持不动。
 #
-# 用法：
-#   ./harness.sh                      # 跑全部门禁
-#   HARNESS_BASELINE_CHECK=1 ./harness.sh   # 额外跑基线回归（见文末）
+# 用法（在仓库根目录执行）：
+#   ./scripts/harness.sh                      # 跑全部门禁
+#   HARNESS_BASELINE_CHECK=1 ./scripts/harness.sh   # 额外跑基线回归（见文末）
 #
 set -euo pipefail
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# 脚本位于 scripts/ 下，仓库根目录为其上一级。
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${ROOT_DIR}"
 
 # ---- 1. 空白/冲突标记检查（栈无关，必留）-------------------------------------

@@ -66,7 +66,7 @@ git status -sb
 
 1. 读取相关文件
 2. 做一个完整的改动
-3. 验证改动（`./harness.sh`）
+3. 验证改动（`./scripts/harness.sh`）
 4. 提交后再停止
 
 开发过程中如需同步 `main` 的最新改动：
