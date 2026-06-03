@@ -10,7 +10,7 @@
 | **验证门禁** | [`scripts/harness.sh`](scripts/harness.sh)（栈无关骨架，提交前必跑） |
 | **Worktree 隔离开发 + 分支规范** | [`docs/spec/worktree-workflow.md`](docs/spec/worktree-workflow.md) + `.worktrees/` |
 | **持续学习** | [`docs/guide/common-pitfalls.md`](docs/guide/common-pitfalls.md) + `docs/plans/` 交接生命周期 |
-| **启发式探索（HL）** | [`docs/design/program.md`](docs/design/program.md) + [`docs/design/heuristic-exploration-framework.md`](docs/design/heuristic-exploration-framework.md) |
+| **启发式探索（HL）** | [`docs/design/heuristic-exploration-framework.md`](docs/design/heuristic-exploration-framework.md) + [`.claude/skills/heuristic-exploration/`](.claude/skills/heuristic-exploration/SKILL.md) skill |
 
 ## 目录导航
 
@@ -20,12 +20,13 @@
 ├── CLAUDE.md  ->  AGENTS.md                    # 软链接，勿单独编辑
 ├── .gitignore
 ├── .worktrees/                                # worktree 检出目录（内容被 git 忽略）
+├── .claude/
+│   └── skills/heuristic-exploration/          # 可复用的启发式探索 skill
 ├── scripts/
 │   └── harness.sh                             # 验证门禁（按你的栈填实 TODO 段）
 └── docs/
     ├── spec/worktree-workflow.md              # worktree 工作流与分支规范
-    ├── design/heuristic-exploration-framework.md
-    ├── design/program.md                      # 固定评估器 + 单一可编辑程序范式
+    ├── design/heuristic-exploration-framework.md  # 启发式探索：循环 + 固定评估器 + 单一可编辑程序范式
     ├── guide/common-pitfalls.md               # 踩坑沉淀（持续学习）
     └── plans/{active,completed}/              # 计划与会话交接
 ```
@@ -52,7 +53,7 @@ ls -l CLAUDE.md   # 应显示 CLAUDE.md -> AGENTS.md；缺失则 ln -sf AGENTS.m
 # 3) 按你的技术栈填实门禁与契约
 #    - scripts/harness.sh：替换 lint / typecheck / test / build 的 TODO 段
 #    - AGENTS.md：填「技术栈」「常用命令」「验证」三节
-#    - docs/design/program.md：仅当采用启发式探索时，填实固定评估器与评分公式
+#    - docs/design/heuristic-exploration-framework.md：仅当采用启发式探索时，填实固定评估器与评分公式
 
 # 4) 跑一次门禁，确认链路通
 ./scripts/harness.sh

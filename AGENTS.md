@@ -11,7 +11,7 @@ Agent 的核心目标是：**在固定、可复现的评估口径下，持续探
 「更优解」由每个项目自行定义——可以是更高的性能基准、更低的错误率、更好的可用性指标，或单纯是更清晰可维护的实现。无论目标为何，都遵循两种互补的探索方式：
 
 1. **参数/配置搜索**：在固定空间里做数值或选项的大范围搜索。
-2. **启发式探索（HL, Heuristic Exploration）**：结构化推理循环，每轮提出假设 → 修改目标程序 → 固定评估 → 决策。详见 [`docs/design/heuristic-exploration-framework.md`](docs/design/heuristic-exploration-framework.md) 与 [`docs/design/program.md`](docs/design/program.md)。
+2. **启发式探索（HL, Heuristic Exploration）**：结构化推理循环，每轮提出假设 → 修改目标程序 → 固定评估 → 决策。详见 [`docs/design/heuristic-exploration-framework.md`](docs/design/heuristic-exploration-framework.md)。
 
 **部署门槛**：凡旨在改进可度量表现的改动，新方案的评分必须 **严格优于** 当前基线（或与用户明确确认可接受的权衡），方可合并入 `main`。未跑完、跑完未胜出的实验保留在独立分支，不得合并。
 
@@ -42,8 +42,7 @@ Agent 的核心目标是：**在固定、可复现的评估口径下，持续探
 │
 ├── docs/
 │   ├── design/                 # 设计文档（架构、模块、启发式探索框架）
-│   │   ├── heuristic-exploration-framework.md
-│   │   └── program.md          # 固定评估器 + 单一可编辑程序契约（启发式探索）
+│   │   └── heuristic-exploration-framework.md  # 启发式探索：核心循环 + 固定评估器 + 单一可编辑程序
 │   ├── guide/                  # 使用指南
 │   │   └── common-pitfalls.md  # 常见陷阱（持续学习的承载文件）
 │   ├── spec/                   # 规范文档
